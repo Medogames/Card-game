@@ -23,13 +23,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # Keep the same debug signing certificate between runs so updates install over each other.
-      - name: Restore stable debug signing key
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: card-game-debug-signing-key-v1
-
       - name: Set up Gradle with dependency cache
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -77,7 +70,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$HOME/.android"
           cd "$PROJECT_DIR"
           gradle --no-daemon --stacktrace assembleRelease
 
